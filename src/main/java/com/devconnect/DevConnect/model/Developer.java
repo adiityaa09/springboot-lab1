@@ -148,14 +148,9 @@ public class Developer {
         return skills;
     }
 
-    // Is this method safe?
+    // Replaces the current skills
     public void setSkills(List<Skill> skills) {
-        if (this.skills == null) {
-            this.skills = new ArrayList<>();
-        }
-
-        this.skills.addAll(skills);
-
+        this.skills = new ArrayList<>(skills);
     }
 
     public void addSkill(Skill skill) {

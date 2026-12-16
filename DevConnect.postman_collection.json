@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Create developer (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/developers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Backend developer\",\n  \"city\": \"Pune\",\n  \"yearsOfExperience\": 2,\n  \"gitHubUrl\": \"https://github.com/asha-example\",\n  \"linkedInUrl\": \"https://linkedin.com/in/asha-example\",\n  \"skills\": [\n    \"Java\",\n    \"Spring\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "2 Duplicate developer (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/developers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Backend developer\",\n  \"city\": \"Pune\",\n  \"yearsOfExperience\": 2,\n  \"gitHubUrl\": \"https://github.com/asha-example\",\n  \"linkedInUrl\": \"https://linkedin.com/in/asha-example\",\n  \"skills\": [\n    \"Java\",\n    \"Spring\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "3 List developers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/developers"
+      }
+    },
+    {
+      "name": "4 Get developer",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/developers/1"
+      }
+    },
+    {
+      "name": "5 Unknown developer (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/developers/9999"
+      }
+    },
+    {
+      "name": "6 Replace developer",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/developers/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Backend developer\",\n  \"city\": \"Delhi\",\n  \"yearsOfExperience\": 2,\n  \"gitHubUrl\": \"https://github.com/asha-example\",\n  \"linkedInUrl\": \"https://linkedin.com/in/asha-example\",\n  \"skills\": [\n    \"Java\",\n    \"Spring\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "7 Patch developer",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/developers/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bio\": \"Java developer\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8 Search developers, match",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/developers/search?skill=java"
+      }
+    },
+    {
+      "name": "9 Search developers, no match",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/developers/search?skill=cobol"
+      }
+    },
+    {
+      "name": "10 Create project (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"DevConnect\",\n  \"description\": \"Developer networking app\",\n  \"status\": \"OPEN\",\n  \"ownerId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "11 Duplicate project (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"DevConnect\",\n  \"description\": \"Developer networking app\",\n  \"status\": \"OPEN\",\n  \"ownerId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "12 List projects",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/projects"
+      }
+    },
+    {
+      "name": "13 Get project",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/projects/1"
+      }
+    },
+    {
+      "name": "14 Unknown project (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/projects/9999"
+      }
+    },
+    {
+      "name": "15 Replace project",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"DevConnect\",\n  \"description\": \"Developer networking app\",\n  \"status\": \"IN_PROGRESS\",\n  \"ownerId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "16 Patch project",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/projects/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Updated description\"\n}"
+        }
+      }
+    },
+    {
+      "name": "17 Search projects, match",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/projects/search?skill=java"
+      }
+    },
+    {
+      "name": "18 Search projects, no match",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/projects/search?skill=cobol"
+      }
+    },
+    {
+      "name": "19 Projects by developer",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/projects/developer/1"
+      }
+    }
+  ]
+}

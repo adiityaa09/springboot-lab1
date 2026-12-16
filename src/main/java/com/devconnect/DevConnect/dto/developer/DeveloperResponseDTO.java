@@ -11,6 +11,8 @@ public class DeveloperResponseDTO {
     private Long id;
     private String name;
     private String email;
+    private String phoneNumber;
+    private String city;
     private String bio;
     private Double yearsOfExperience;
     private String githubUrl;
@@ -41,6 +43,8 @@ public class DeveloperResponseDTO {
         response.id = developer.getDeveloperId();
         response.name = developer.getName();
         response.email = developer.getEmail();
+        response.phoneNumber = developer.getPhoneNumber();
+        response.city = developer.getCity();
         response.bio = developer.getBio();
         response.yearsOfExperience = developer.getYearsOfExperience();
         response.githubUrl = developer.getGithubInURL();
@@ -76,7 +80,17 @@ public class DeveloperResponseDTO {
         return response;
     }
 
-
-
-
+    // Getters are needed to write the JSON response
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
+    public String getPhoneNumber() { return phoneNumber; }
+    public String getCity() { return city; }
+    public String getBio() { return bio; }
+    public Double getYearsOfExperience() { return yearsOfExperience; }
+    public String getGithubUrl() { return githubUrl; }
+    public String getLinkedinUrl() { return linkedinUrl; }
+    public List<String> getSkills() { return skills; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
 }
